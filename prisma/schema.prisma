@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Company {
+  id            String     @id @default(cuid())
+  name          String
+  domain        String?
+  industry      String?
+  size          String?
+  website       String?
+  phone         String?
+  address       String?
+  annualRevenue Float?
+  notes         String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  contacts      Contact[]
+  deals         Deal[]
+  tasks         Task[]
+  activities    Activity[]
+
+  @@index([name])
+  @@index([industry])
+}
+
+model Contact {
+  id          String     @id @default(cuid())
+  firstName   String
+  lastName    String
+  email       String?    @unique
+  phone       String?
+  jobTitle    String?
+  location    String?
+  linkedinUrl String?
+  tags        String?    // comma-separated tags
+  status      String     @default("LEAD") // LEAD | ACTIVE | CUSTOMER | INACTIVE
+  source      String     @default("INBOUND") // INBOUND | OUTBOUND | REFERRAL | EVENT | PARTNER
+  notes       String?
+  companyId   String?
+  company     Company?   @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  deals       Deal[]
+  tasks       Task[]
+  activities  Activity[]
+
+  @@index([companyId])
+  @@index([status])
+  @@index([lastName, firstName])
+}
+
+model Deal {
+  id                String     @id @default(cuid())
+  title             String
+  value             Float      @default(0)
+  currency          String     @default("USD")
+  stage             String     @default("LEAD") // LEAD | QUALIFIED | PROPOSAL | NEGOTIATION | WON | LOST
+  probability       Int        @default(15)
+  expectedCloseDate DateTime?
+  closedAt          DateTime?
+  priority          String     @default("MEDIUM") // LOW | MEDIUM | HIGH
+  owner             String     @default("Alex Morgan")
+  position          Int        @default(0)
+  nextStep          String?
+  lostReason        String?
+  tags              String?    // comma-separated tags
+  description       String?
+  companyId         String?
+  company           Company?   @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contactId         String?
+  contact           Contact?   @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  tasks             Task[]
+  activities        Activity[]
+
+  @@index([stage, position])
+  @@index([companyId])
+  @@index([contactId])
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  type        String    @default("FOLLOW_UP") // CALL | EMAIL | MEETING | FOLLOW_UP | DEMO | TODO
+  priority    String    @default("MEDIUM") // LOW | MEDIUM | HIGH
+  status      String    @default("OPEN") // OPEN | COMPLETED
+  dueDate     DateTime?
+  completedAt DateTime?
+  owner       String    @default("Alex Morgan")
+  companyId   String?
+  company     Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contactId   String?
+  contact     Contact?  @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  dealId      String?
+  deal        Deal?     @relation(fields: [dealId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, dueDate])
+  @@index([dealId])
+  @@index([contactId])
+  @@index([companyId])
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  type      String   // NOTE | CALL | EMAIL | MEETING | STAGE_CHANGE | DEAL_CREATED | TASK_COMPLETED
+  title     String
+  body      String?
+  author    String   @default("Alex Morgan")
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contactId String?
+  contact   Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  dealId    String?
+  deal      Deal?    @relation(fields: [dealId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([dealId])
+  @@index([contactId])
+  @@index([companyId])
+}
+
+model EmailTemplate {
+  id         String   @id @default(cuid())
+  name       String
+  subject    String
+  body       String
+  category   String   @default("FOLLOW_UP") // OUTREACH | FOLLOW_UP | PROPOSAL | CLOSING | ONBOARDING
+  usageCount Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model WorkspaceSettings {
+  id              String   @id @default("default")
+  workspaceName   String   @default("Relay CRM")
+  companyName     String   @default("Relay Revenue Team")
+  monthlyQuota    Float    @default(180000)
+  quarterlyQuota  Float    @default(520000)
+  defaultOwner    String   @default("Alex Morgan")
+  updatedAt       DateTime @updatedAt
+}
