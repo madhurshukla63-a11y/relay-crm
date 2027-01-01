@@ -43,7 +43,7 @@ function interpolate(text: string, ctx?: EmailComposerContext): string {
     .replaceAll("{{dealTitle}}", ctx?.dealTitle || "our proposal")
     .replaceAll(
       "{{dealValue}}",
-      ctx?.dealValue != null ? formatCurrency(ctx.dealValue) : "$0"
+      ctx?.dealValue != null ? formatCurrency(ctx.dealValue) : "₹0"
     )
     .replaceAll("{{owner}}", ctx?.owner || "Alex Morgan");
 }

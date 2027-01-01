@@ -147,7 +147,7 @@ function DealModalForm({
             />
           </div>
           <div>
-            <label className={labelCls}>Value (USD)</label>
+            <label className={labelCls}>Value (INR ₹)</label>
             <input
               type="number"
               min="0"

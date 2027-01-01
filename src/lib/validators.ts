@@ -84,7 +84,7 @@ export const contactUpdateSchema = contactSchema.partial();
 export const dealSchema = z.object({
   title: z.string().trim().min(1, "Deal title is required").max(200),
   value: z.coerce.number().min(0, "Value must be positive").default(0),
-  currency: z.string().trim().default("USD"),
+  currency: z.string().trim().default("INR"),
   stage: stageEnum.default("LEAD"),
   probability: z.coerce.number().int().min(0).max(100).optional(),
   expectedCloseDate: z

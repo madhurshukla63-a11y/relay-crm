@@ -143,7 +143,7 @@ function CompanyModalForm({
             </select>
           </div>
           <div>
-            <label className={labelCls}>Annual revenue (USD)</label>
+            <label className={labelCls}>Annual revenue (INR ₹)</label>
             <input
               type="number"
               min="0"

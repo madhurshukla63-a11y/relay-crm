@@ -172,7 +172,7 @@ export default function DashboardPage() {
                     {formatCurrency(kpis?.openPipelineValue ?? 0)}
                   </span>
                   <span className="text-sm font-medium text-white/75">
-                    USD
+                    INR
                   </span>
                 </div>
                 <p className="mt-1.5 text-sm font-medium text-white/85">

@@ -8,16 +8,21 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatCurrency(value: number, compact = false): string {
   if (compact) {
-    if (Math.abs(value) >= 1_000_000) {
-      return `$${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+    const abs = Math.abs(value);
+    const sign = value < 0 ? "-" : "";
+    if (abs >= 10_000_000) {
+      return `${sign}₹${(abs / 10_000_000).toFixed(1).replace(/\.0$/, "")}Cr`;
     }
-    if (Math.abs(value) >= 1_000) {
-      return `$${(value / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+    if (abs >= 100_000) {
+      return `${sign}₹${(abs / 100_000).toFixed(1).replace(/\.0$/, "")}L`;
+    }
+    if (abs >= 1_000) {
+      return `${sign}₹${(abs / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
     }
   }
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
 }

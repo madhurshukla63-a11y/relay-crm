@@ -126,7 +126,7 @@ export default function SettingsPage() {
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-700">
-              Monthly Revenue Target (USD)
+              Monthly Revenue Target (INR ₹)
             </label>
             <input
               type="number"
@@ -139,7 +139,7 @@ export default function SettingsPage() {
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-700">
-              Quarterly Revenue Target (USD)
+              Quarterly Revenue Target (INR ₹)
             </label>
             <input
               type="number"

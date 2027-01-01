@@ -62,7 +62,7 @@ model Deal {
   id                String     @id @default(cuid())
   title             String
   value             Float      @default(0)
-  currency          String     @default("USD")
+  currency          String     @default("INR")
   stage             String     @default("LEAD") // LEAD | QUALIFIED | PROPOSAL | NEGOTIATION | WON | LOST
   probability       Int        @default(15)
   expectedCloseDate DateTime?

@@ -784,7 +784,7 @@ async function main() {
     },
     {
       type: "STAGE_CHANGE",
-      title: "Closed Won: Veloce Pay — Core Platform Annual ($92,000)",
+      title: "Closed Won: Veloce Pay — Core Platform Annual (₹92,000)",
       body: "Signed order form received via DocuSign. Handed off to customer success.",
       author: "Alex Morgan",
       dealTitle: "Veloce Pay — Core Platform Annual",
@@ -792,7 +792,7 @@ async function main() {
     },
     {
       type: "STAGE_CHANGE",
-      title: "Closed Won: Copperline Mfg — Distributor CRM ($68,500)",
+      title: "Closed Won: Copperline Mfg — Distributor CRM (₹68,500)",
       body: "First annual invoice paid. Kickoff scheduled with Ethan Park.",
       author: "Priya Nair",
       dealTitle: "Copperline Mfg — Distributor CRM",
@@ -800,7 +800,7 @@ async function main() {
     },
     {
       type: "STAGE_CHANGE",
-      title: "Closed Won: Stratos AI — Partner Pipeline Workspace ($78,000)",
+      title: "Closed Won: Stratos AI — Partner Pipeline Workspace (₹78,000)",
       body: "Multi-year partnership signed with alliances leadership.",
       author: "Samira Patel",
       dealTitle: "Stratos AI — Partner Pipeline Workspace",
