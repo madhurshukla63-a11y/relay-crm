@@ -89,6 +89,9 @@ html.dark textarea {
 html.dark .ring-white {
   --tw-ring-color: #111827 !important;
 }
+html.dark .border-white\/80 {
+  border-color: rgba(51, 65, 85, 0.65) !important;
+}
 html.dark .bg-indigo-50 {
   background-color: rgba(79, 70, 229, 0.16) !important;
 }
