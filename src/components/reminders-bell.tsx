@@ -124,7 +124,7 @@ export function RemindersBell({ compact = false }: { compact?: boolean }) {
           "relative flex items-center justify-center rounded-lg transition-colors",
           compact
             ? "p-1.5 text-slate-600 hover:bg-slate-100"
-            : "p-1.5 text-emerald-100/80 hover:bg-white/15 hover:text-white"
+            : "p-1.5 text-emerald-800/80 hover:bg-emerald-900/10 hover:text-emerald-950 dark:text-emerald-100/80 dark:hover:bg-white/15 dark:hover:text-white"
         )}
         title="Follow-up reminders"
         aria-label={`Follow-up reminders (${total})`}
@@ -132,7 +132,7 @@ export function RemindersBell({ compact = false }: { compact?: boolean }) {
         <Bell
           className={cn(
             "h-4 w-4",
-            hasOverdue && (compact ? "text-rose-500" : "text-rose-300")
+            hasOverdue && (compact ? "text-rose-500" : "text-rose-600 dark:text-rose-300")
           )}
         />
         {total > 0 && (
