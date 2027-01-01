@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { DEAL_STAGES, REP_QUOTAS, SALES_OWNERS } from "@/lib/constants";
-import { format, startOfDay, subMonths, startOfMonth, endOfMonth, addDays } from "date-fns";
+import { format, startOfDay, subMonths, startOfMonth, endOfMonth, addDays, differenceInDays } from "date-fns";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +14,15 @@ export async function GET() {
             company: { select: { id: true, name: true, industry: true } },
             contact: {
               select: { id: true, firstName: true, lastName: true, email: true, jobTitle: true },
+            },
+            activities: {
+              orderBy: { createdAt: "desc" },
+              take: 1,
+              select: { createdAt: true },
+            },
+            tasks: {
+              where: { status: "OPEN" },
+              select: { id: true },
             },
           },
           orderBy: { value: "desc" },
@@ -128,7 +137,7 @@ export async function GET() {
       })
       .sort((a, b) => b.wonRevenue - a.wonRevenue);
 
-    // Deals closing within next 14 days
+    // Deals closing within next 16 days
     const soonLimit = addDays(now, 16);
     const closingSoonDeals = openDeals
       .filter((d) => d.expectedCloseDate && d.expectedCloseDate <= soonLimit)
@@ -138,6 +147,28 @@ export async function GET() {
           (b.expectedCloseDate?.getTime() ?? 0)
       )
       .slice(0, 5);
+
+    // Deals needing follow-up (no activity for 7+ days OR no open follow-up task)
+    const needsFollowUpDeals = openDeals
+      .map(({ activities, tasks, ...d }) => {
+        const lastActivityAt = activities[0]?.createdAt ?? d.createdAt;
+        const daysSinceActivity = Math.max(0, differenceInDays(now, lastActivityAt));
+        return {
+          ...d,
+          lastActivityAt: lastActivityAt.toISOString(),
+          daysSinceActivity,
+          openTaskCount: tasks.length,
+        };
+      })
+      .filter((d) => d.daysSinceActivity >= 7 || d.openTaskCount === 0)
+      .sort((a, b) => b.daysSinceActivity - a.daysSinceActivity);
+
+    const sanitizeDeal = (d: (typeof deals)[number]) => {
+      const { activities: _a, tasks: _t, ...rest } = d;
+      void _a;
+      void _t;
+      return rest;
+    };
 
     return NextResponse.json({
       kpis: {
@@ -151,6 +182,7 @@ export async function GET() {
         avgDealSize,
         openTasksCount: openTasks.length,
         overdueTasksCount,
+        needsFollowUpCount: needsFollowUpDeals.length,
         contactsCount,
         companiesCount,
         quarterlyQuota,
@@ -159,10 +191,11 @@ export async function GET() {
       stageBreakdown,
       monthlyTrend,
       leaderboard,
-      closingSoonDeals,
+      closingSoonDeals: closingSoonDeals.map(sanitizeDeal),
+      needsFollowUpDeals: needsFollowUpDeals.slice(0, 5),
       upcomingTasks: openTasks.slice(0, 6),
       recentActivities,
-      topDeals: openDeals.slice(0, 5),
+      topDeals: openDeals.slice(0, 5).map(sanitizeDeal),
     });
   } catch (error) {
     console.error("Dashboard API error:", error);

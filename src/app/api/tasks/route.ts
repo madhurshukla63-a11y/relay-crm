@@ -10,6 +10,7 @@ export async function GET(req: NextRequest) {
     const view = (req.nextUrl.searchParams.get("view") ?? "open").trim();
     const type = (req.nextUrl.searchParams.get("type") ?? "").trim();
     const priority = (req.nextUrl.searchParams.get("priority") ?? "").trim();
+    const owner = (req.nextUrl.searchParams.get("owner") ?? "").trim();
     const search = (req.nextUrl.searchParams.get("search") ?? "").trim();
 
     const where: Record<string, unknown> = {};
@@ -36,6 +37,7 @@ export async function GET(req: NextRequest) {
 
     if (type) where.type = type;
     if (priority) where.priority = priority;
+    if (owner) where.owner = owner;
     if (search) {
       where.OR = [
         { title: { contains: search, mode: "insensitive" } },

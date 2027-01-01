@@ -27,6 +27,7 @@ import {
 import { cn, getInitials } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import { CommandPalette } from "@/components/command-palette";
+import { RemindersBell } from "@/components/reminders-bell";
 import { useTheme } from "@/components/theme-provider";
 import { DealModal } from "@/components/modals/deal-modal";
 import { ContactModal } from "@/components/modals/contact-modal";
@@ -171,14 +172,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </Link>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
-            aria-label="Close menu"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-1">
+            <RemindersBell />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
+              aria-label="Close menu"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Search + Quick Create */}
@@ -359,6 +363,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
           <span className="text-sm font-bold text-slate-900">Relay CRM</span>
           <div className="flex items-center gap-1">
+            <RemindersBell compact />
             <button
               type="button"
               onClick={toggleTheme}

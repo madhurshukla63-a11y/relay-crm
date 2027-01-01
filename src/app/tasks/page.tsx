@@ -23,8 +23,9 @@ import {
   startOfMonth,
   startOfWeek,
   subMonths,
+  addDays,
 } from "date-fns";
-import { PRIORITIES, TASK_TYPES } from "@/lib/constants";
+import { PRIORITIES, SALES_OWNERS, TASK_TYPES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { TaskSummary } from "@/lib/types";
 import { TaskItem } from "@/components/task-item";
@@ -47,6 +48,7 @@ export default function TasksPage() {
   const [view, setView] = useState<string>("open");
   const [type, setType] = useState("");
   const [priority, setPriority] = useState("");
+  const [owner, setOwner] = useState("");
   const [search, setSearch] = useState("");
   const [quickTitle, setQuickTitle] = useState("");
   const [addingQuick, setAddingQuick] = useState(false);
@@ -58,6 +60,7 @@ export default function TasksPage() {
     const params = new URLSearchParams({ view: mode === "calendar" ? "all" : view });
     if (type) params.set("type", type);
     if (priority) params.set("priority", priority);
+    if (owner) params.set("owner", owner);
     if (search.trim()) params.set("search", search.trim());
     try {
       const res = await fetch(`/api/tasks?${params.toString()}`);
@@ -65,7 +68,7 @@ export default function TasksPage() {
     } finally {
       setLoading(false);
     }
-  }, [view, mode, type, priority, search]);
+  }, [view, mode, type, priority, owner, search]);
 
   useEffect(() => {
     const t = window.setTimeout(loadTasks, 120);
@@ -113,6 +116,21 @@ export default function TasksPage() {
       loadTasks();
     } else {
       toast("Failed to update task", "error");
+    }
+  };
+
+  const handleSnooze = async (task: TaskSummary, days: number) => {
+    const nextDate = addDays(new Date(), days);
+    const res = await fetch(`/api/tasks/${task.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dueDate: format(nextDate, "yyyy-MM-dd") }),
+    });
+    if (res.ok) {
+      toast(`Follow-up snoozed to ${format(nextDate, "MMM d")}`);
+      loadTasks();
+    } else {
+      toast("Failed to reschedule task", "error");
     }
   };
 
@@ -262,6 +280,18 @@ export default function TasksPage() {
                 </option>
               ))}
             </select>
+            <select
+              value={owner}
+              onChange={(e) => setOwner(e.target.value)}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+            >
+              <option value="">All team members</option>
+              {SALES_OWNERS.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
           </div>
         </>
       )}
@@ -376,6 +406,7 @@ export default function TasksPage() {
               key={task.id}
               task={task}
               onToggle={handleToggle}
+              onSnooze={handleSnooze}
               onEdit={(t) => {
                 setEditing(t);
                 setModalOpen(true);

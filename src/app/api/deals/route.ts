@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { dealSchema } from "@/lib/validators";
 import { STAGE_MAP, type DealStageId } from "@/lib/constants";
 import { formatCurrency } from "@/lib/utils";
+import { differenceInDays } from "date-fns";
 
 export const dynamic = "force-dynamic";
 
@@ -34,12 +35,32 @@ export async function GET(req: NextRequest) {
         contact: {
           select: { id: true, firstName: true, lastName: true, email: true, jobTitle: true },
         },
+        activities: {
+          orderBy: { createdAt: "desc" },
+          take: 1,
+          select: { createdAt: true },
+        },
+        tasks: {
+          where: { status: "OPEN" },
+          select: { id: true },
+        },
         _count: { select: { tasks: true, activities: true } },
       },
       orderBy: [{ stage: "asc" }, { position: "asc" }, { updatedAt: "desc" }],
     });
 
-    return NextResponse.json(deals);
+    const now = new Date();
+    const enriched = deals.map(({ activities, tasks, ...rest }) => {
+      const lastActivityAt = activities[0]?.createdAt ?? rest.createdAt;
+      return {
+        ...rest,
+        lastActivityAt: lastActivityAt.toISOString(),
+        daysSinceActivity: Math.max(0, differenceInDays(now, lastActivityAt)),
+        openTaskCount: tasks.length,
+      };
+    });
+
+    return NextResponse.json(enriched);
   } catch (error) {
     console.error("GET /api/deals error:", error);
     return NextResponse.json({ error: "Failed to fetch deals" }, { status: 500 });

@@ -14,14 +14,16 @@ import {
   Clock,
   BarChart3,
   Flame,
+  AlertTriangle,
 } from "lucide-react";
 import { avatarColor, cn, formatCurrency, formatShortDate, getInitials } from "@/lib/utils";
-import type { DashboardData, TaskSummary } from "@/lib/types";
+import type { DashboardData, DealSummary, TaskSummary } from "@/lib/types";
 import { PriorityBadge, StageBadge } from "@/components/ui/badge";
 import { TaskItem } from "@/components/task-item";
 import { ActivityTimeline } from "@/components/activity-timeline";
 import { RevenueTrendChart } from "@/components/charts/revenue-trend-chart";
 import { DealModal } from "@/components/modals/deal-modal";
+import { TaskModal } from "@/components/modals/task-modal";
 import { useToast } from "@/components/ui/toast";
 
 export default function DashboardPage() {
@@ -29,6 +31,7 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [dealModalOpen, setDealModalOpen] = useState(false);
+  const [followUpDeal, setFollowUpDeal] = useState<DealSummary | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -255,6 +258,67 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Needs Follow-Up Alert Strip */}
+      {data?.needsFollowUpDeals && data.needsFollowUpDeals.length > 0 && (
+        <section className="rounded-2xl border border-amber-200/90 bg-amber-50/70 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">
+                  {data.kpis.needsFollowUpCount ?? data.needsFollowUpDeals.length} active deal
+                  {(data.kpis.needsFollowUpCount ?? data.needsFollowUpDeals.length) === 1 ? "" : "s"} need a follow-up
+                </h2>
+                <p className="text-[11px] text-slate-600">
+                  No activity for 7+ days or no follow-up task scheduled yet — don&apos;t let them go cold.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/tasks"
+              className="text-xs font-semibold text-amber-800 hover:underline"
+            >
+              View all reminders →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+            {data.needsFollowUpDeals.slice(0, 3).map((deal) => {
+              const days = deal.daysSinceActivity ?? 0;
+              const noTask = (deal.openTaskCount ?? 0) === 0;
+              return (
+                <div
+                  key={deal.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-amber-200/70 bg-white px-3.5 py-2.5"
+                >
+                  <div className="min-w-0">
+                    <Link
+                      href={`/pipeline?deal=${deal.id}`}
+                      className="block truncate text-xs font-semibold text-slate-900 hover:text-indigo-600"
+                    >
+                      {deal.title}
+                    </Link>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[10px]">
+                      <span className="font-semibold text-amber-700">
+                        {days >= 7 ? `${days}d quiet` : noTask ? "No open task" : `${days}d ago`}
+                      </span>
+                      <span className="text-slate-400">·</span>
+                      <span className="text-slate-500">Owner: {deal.owner.split(" ")[0]}</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFollowUpDeal(deal)}
+                    className="shrink-0 rounded-lg bg-amber-100 px-2.5 py-1.5 text-[10px] font-semibold text-amber-900 transition-colors hover:bg-amber-200"
+                  >
+                    + Follow-up
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Charts row */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -564,6 +628,17 @@ export default function DashboardPage() {
         open={dealModalOpen}
         onClose={() => setDealModalOpen(false)}
         onSaved={load}
+      />
+      <TaskModal
+        open={Boolean(followUpDeal)}
+        onClose={() => setFollowUpDeal(null)}
+        defaultDealId={followUpDeal?.id}
+        defaultCompanyId={followUpDeal?.companyId ?? undefined}
+        defaultContactId={followUpDeal?.contactId ?? undefined}
+        onSaved={() => {
+          setFollowUpDeal(null);
+          load();
+        }}
       />
     </div>
   );

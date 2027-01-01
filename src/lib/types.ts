@@ -73,6 +73,9 @@ export interface DealSummary {
   } | null;
   createdAt: string;
   updatedAt: string;
+  lastActivityAt?: string;
+  daysSinceActivity?: number;
+  openTaskCount?: number;
   _count?: {
     tasks: number;
     activities: number;
@@ -146,6 +149,7 @@ export interface DashboardData {
     avgDealSize: number;
     openTasksCount: number;
     overdueTasksCount: number;
+    needsFollowUpCount?: number;
     contactsCount: number;
     companiesCount: number;
     quarterlyQuota: number;
@@ -175,6 +179,7 @@ export interface DashboardData {
     attainment: number;
   }>;
   closingSoonDeals: DealSummary[];
+  needsFollowUpDeals?: DealSummary[];
   upcomingTasks: TaskSummary[];
   recentActivities: ActivitySummary[];
   topDeals: DealSummary[];
@@ -241,4 +246,37 @@ export interface AnalyticsData {
     quota: number;
     attainment: number;
   }>;
+}
+
+export interface StaleDealReminder {
+  id: string;
+  title: string;
+  value: number;
+  stage: string;
+  owner: string;
+  priority: string;
+  nextStep: string | null;
+  company: { id: string; name: string } | null;
+  contact: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+  } | null;
+  lastActivityAt: string;
+  daysSinceActivity: number;
+  hasOpenTask: boolean;
+  reason: string;
+}
+
+export interface RemindersData {
+  counts: {
+    overdue: number;
+    dueToday: number;
+    staleDeals: number;
+    total: number;
+  };
+  overdueTasks: TaskSummary[];
+  dueTodayTasks: TaskSummary[];
+  staleDeals: StaleDealReminder[];
 }

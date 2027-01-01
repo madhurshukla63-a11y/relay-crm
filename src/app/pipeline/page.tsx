@@ -14,6 +14,7 @@ import {
   GripVertical,
   Download,
   ArrowRight,
+  AlertTriangle,
 } from "lucide-react";
 import { DEAL_STAGES, PRIORITIES, SALES_OWNERS } from "@/lib/constants";
 import { cn, formatCurrency, formatShortDate, fullName } from "@/lib/utils";
@@ -129,7 +130,12 @@ function PipelineContent() {
     });
 
     if (res.ok) {
-      toast(`Moved to ${stageMeta?.label ?? newStage}`);
+      const isClosed = newStage === "WON" || newStage === "LOST";
+      toast(
+        isClosed
+          ? `Moved to ${stageMeta?.label ?? newStage}`
+          : `Moved to ${stageMeta?.label ?? newStage} — check that a follow-up task is scheduled!`
+      );
       loadDeals();
     } else {
       toast("Could not move deal", "error");
@@ -400,6 +406,18 @@ function PipelineContent() {
                             <span className="line-clamp-1">{deal.nextStep}</span>
                           </div>
                         )}
+
+                        {deal.stage !== "WON" &&
+                          deal.stage !== "LOST" &&
+                          ((deal.daysSinceActivity ?? 0) >= 7 ||
+                            deal.openTaskCount === 0) && (
+                            <div className="mt-2 inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                              <AlertTriangle className="h-3 w-3 shrink-0 text-amber-600" />
+                              {(deal.daysSinceActivity ?? 0) >= 7
+                                ? `${deal.daysSinceActivity}d quiet — follow up`
+                                : "No follow-up task"}
+                            </div>
+                          )}
 
                         <div className="mt-3 space-y-1 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
                           {deal.company && (
