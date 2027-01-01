@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { addDays, format } from "date-fns";
 import { cn, formatCurrency, fullName } from "@/lib/utils";
+import { PriorityBadge } from "@/components/ui/badge";
 import type { RemindersData, TaskSummary } from "@/lib/types";
 import { useToast } from "@/components/ui/toast";
 
@@ -217,8 +218,11 @@ export function RemindersBell({ compact = false }: { compact?: boolean }) {
                           key={t.id}
                           className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-2.5"
                         >
-                          <div className="text-xs font-semibold text-slate-900">
-                            {t.title}
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="text-xs font-semibold text-slate-900">
+                              {t.title}
+                            </span>
+                            <PriorityBadge priority={t.priority} />
                           </div>
                           <div className="mt-0.5 text-[11px] text-slate-500">
                             {t.contact
@@ -267,8 +271,11 @@ export function RemindersBell({ compact = false }: { compact?: boolean }) {
                           key={t.id}
                           className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-2.5"
                         >
-                          <div className="text-xs font-semibold text-slate-900">
-                            {t.title}
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="text-xs font-semibold text-slate-900">
+                              {t.title}
+                            </span>
+                            <PriorityBadge priority={t.priority} />
                           </div>
                           <div className="mt-0.5 text-[11px] text-slate-500">
                             {t.contact

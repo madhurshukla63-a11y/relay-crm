@@ -11,6 +11,7 @@ import {
   Handshake,
   User,
 } from "lucide-react";
+import { PRIORITY_MAP } from "@/lib/constants";
 import { avatarColor, cn, formatDueDate, fullName, getInitials } from "@/lib/utils";
 import { PriorityBadge, TaskTypeBadge } from "@/components/ui/badge";
 import type { TaskSummary } from "@/lib/types";
@@ -34,13 +35,16 @@ export function TaskItem({
 }: TaskItemProps) {
   const completed = task.status === "COMPLETED";
   const due = formatDueDate(task.dueDate);
+  const priorityMeta = PRIORITY_MAP[task.priority as keyof typeof PRIORITY_MAP];
 
   return (
     <div
       className={cn(
-        "group flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white transition-all hover:border-slate-300",
-        compact ? "p-3" : "p-3.5",
-        completed && "bg-slate-50/60 opacity-75"
+        "group flex items-start gap-3 rounded-xl border border-l-4 border-slate-200/80 transition-all hover:border-slate-300",
+        completed
+          ? "border-l-slate-300 bg-slate-50/60 opacity-75"
+          : cn(priorityMeta?.cardBorder ?? "border-l-slate-300", priorityMeta?.cardBg ?? "bg-white"),
+        compact ? "p-3" : "p-3.5"
       )}
     >
       <button
@@ -68,7 +72,7 @@ export function TaskItem({
             {task.title}
           </span>
           <TaskTypeBadge type={task.type} />
-          {!compact && <PriorityBadge priority={task.priority} />}
+          <PriorityBadge priority={task.priority} />
         </div>
 
         {!compact && task.description && (

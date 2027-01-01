@@ -292,6 +292,20 @@ export default function TasksPage() {
                 </option>
               ))}
             </select>
+            <div className="ml-auto flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+                High
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-500" />
+                Medium
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                Low
+              </span>
+            </div>
           </div>
         </>
       )}
@@ -374,12 +388,14 @@ export default function TasksPage() {
                           setModalOpen(true);
                         }}
                         className={cn(
-                          "block w-full truncate rounded-md px-1.5 py-1 text-left text-[10px] font-medium transition-colors",
+                          "block w-full truncate rounded-md border-l-2 px-1.5 py-1 text-left text-[10px] font-medium transition-colors",
                           t.status === "COMPLETED"
-                            ? "bg-emerald-50 text-emerald-700 line-through"
+                            ? "border-l-slate-400 bg-slate-100 text-slate-500 line-through"
                             : t.priority === "HIGH"
-                            ? "bg-rose-50 text-rose-700 hover:bg-rose-100"
-                            : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+                            ? "border-l-rose-500 bg-rose-50 text-rose-700 hover:bg-rose-100"
+                            : t.priority === "MEDIUM"
+                            ? "border-l-yellow-500 bg-yellow-50 text-yellow-800 hover:bg-yellow-100"
+                            : "border-l-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                         )}
                         title={t.title}
                       >

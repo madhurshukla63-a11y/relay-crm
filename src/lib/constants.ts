@@ -91,9 +91,33 @@ export const CONTACT_SOURCES = [
 ] as const;
 
 export const PRIORITIES = [
-  { id: "LOW", label: "Low", bg: "bg-slate-100", text: "text-slate-600", dot: "bg-slate-400" },
-  { id: "MEDIUM", label: "Medium", bg: "bg-amber-50", text: "text-amber-700", dot: "bg-amber-500" },
-  { id: "HIGH", label: "High", bg: "bg-rose-50", text: "text-rose-700", dot: "bg-rose-500" },
+  {
+    id: "LOW",
+    label: "Low",
+    bg: "bg-emerald-50",
+    text: "text-emerald-700",
+    dot: "bg-emerald-500",
+    cardBorder: "border-l-emerald-500",
+    cardBg: "bg-emerald-50/35",
+  },
+  {
+    id: "MEDIUM",
+    label: "Medium",
+    bg: "bg-yellow-50",
+    text: "text-yellow-800",
+    dot: "bg-yellow-500",
+    cardBorder: "border-l-yellow-400",
+    cardBg: "bg-yellow-50/45",
+  },
+  {
+    id: "HIGH",
+    label: "High",
+    bg: "bg-rose-50",
+    text: "text-rose-700",
+    dot: "bg-rose-500",
+    cardBorder: "border-l-rose-500",
+    cardBg: "bg-rose-50/40",
+  },
 ] as const;
 
 export const PRIORITY_MAP = Object.fromEntries(
