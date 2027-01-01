@@ -150,24 +150,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar — Rich Forest-Emerald Glass Aesthetic matching Bento Dashboard */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200/80 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-hidden border-r border-emerald-950/60 bg-gradient-to-b from-[#0b1914] via-[#0e231c] to-[#082d22] text-white shadow-[4px_0_28px_rgba(5,24,18,0.18)] transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
+        {/* Subtle ambient mint glow */}
+        <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-emerald-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -right-12 h-52 w-52 rounded-full bg-teal-400/15 blur-3xl" />
+
         {/* Brand */}
-        <div className="flex h-15 items-center justify-between border-b border-slate-100 px-5">
+        <div className="relative z-10 flex h-16 items-center justify-between border-b border-white/10 px-5">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
-              <Zap className="h-4 w-4" strokeWidth={2.5} />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-300 text-[#062218] shadow-[0_0_20px_rgba(52,211,153,0.35)]">
+              <Zap className="h-4.5 w-4.5" strokeWidth={2.6} />
             </div>
             <div>
-              <div className="text-sm font-bold leading-none tracking-tight text-slate-900">
+              <div className="text-sm font-bold leading-none tracking-tight text-white">
                 Relay CRM
               </div>
-              <div className="mt-0.5 text-[10px] font-medium text-slate-400">
+              <div className="mt-1 text-[10px] font-medium text-emerald-200/65">
                 Revenue Operations
               </div>
             </div>
@@ -177,7 +181,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
+              className="rounded-md p-1 text-emerald-100/60 hover:bg-white/10 hover:text-white lg:hidden"
               aria-label="Close menu"
             >
               <X className="h-4 w-4" />
@@ -186,17 +190,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Search + Quick Create */}
-        <div className="space-y-2 px-3 pt-4">
+        <div className="relative z-10 space-y-2.5 px-3 pt-4">
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-700"
+            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.07] px-3 py-2 text-xs text-emerald-100/75 backdrop-blur-sm transition-all hover:border-emerald-400/30 hover:bg-white/[0.12] hover:text-white"
           >
             <span className="flex items-center gap-2">
-              <Search className="h-3.5 w-3.5" />
+              <Search className="h-3.5 w-3.5 text-emerald-300/80" />
               Search CRM...
             </span>
-            <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+            <kbd className="rounded-md border border-white/15 bg-black/20 px-1.5 py-0.5 text-[10px] font-medium text-emerald-200/70">
               ⌘K
             </kbd>
           </button>
@@ -205,10 +209,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setCreateMenuOpen((v) => !v)}
-              className="flex w-full items-center justify-between rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+              className="flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-3.5 py-2.5 text-xs font-bold text-[#052117] shadow-[0_6px_20px_rgba(16,185,129,0.32)] transition-all hover:brightness-110"
             >
               <span className="flex items-center gap-1.5">
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4 w-4" strokeWidth={2.5} />
                 Quick Create
               </span>
               <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", createMenuOpen && "rotate-180")} />
@@ -219,7 +223,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className="fixed inset-0 z-10"
                   onClick={() => setCreateMenuOpen(false)}
                 />
-                <div className="animate-fade-scale-in absolute left-0 right-0 top-10 z-20 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
+                <div className="animate-fade-scale-in absolute left-0 right-0 top-11 z-20 rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl">
                   {[
                     { label: "New Deal", icon: Handshake, action: () => setQuickDeal(true) },
                     { label: "New Contact", icon: Users, action: () => setQuickContact(true) },
@@ -234,7 +238,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         setCreateMenuOpen(false);
                         action();
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-indigo-600"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
                     >
                       <Icon className="h-3.5 w-3.5 text-slate-400" />
                       {label}
@@ -247,10 +251,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Grouped Navigation */}
-        <nav className="mt-4 flex-1 space-y-5 overflow-y-auto px-3 pb-4">
+        <nav className="relative z-10 mt-5 flex-1 space-y-5 overflow-y-auto px-3 pb-4">
           {NAV_GROUPS.map((group) => (
-            <div key={group.label} className="space-y-0.5">
-              <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <div key={group.label} className="space-y-1">
+              <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-200/45">
                 {group.label}
               </div>
               {group.items.map((item) => {
@@ -268,17 +272,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                      "group flex items-center justify-between rounded-xl px-2.5 py-2 text-sm font-medium transition-all",
                       active
-                        ? "bg-indigo-50 text-indigo-700"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                        ? "bg-emerald-400/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-emerald-400/35"
+                        : "text-emerald-50/70 hover:bg-white/[0.07] hover:text-white"
                     )}
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon
                         className={cn(
-                          "h-4 w-4 shrink-0",
-                          active ? "text-indigo-600" : "text-slate-400"
+                          "h-4 w-4 shrink-0 transition-colors",
+                          active
+                            ? "text-emerald-300"
+                            : "text-emerald-200/50 group-hover:text-emerald-200"
                         )}
                       />
                       {item.label}
@@ -286,12 +292,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     {badgeValue > 0 && (
                       <span
                         className={cn(
-                          "rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                          "rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums",
                           isAlert
-                            ? "bg-rose-500 text-white"
+                            ? "bg-rose-500 text-white shadow-[0_0_10px_rgba(244,63,94,0.45)]"
                             : active
-                            ? "bg-indigo-600/15 text-indigo-700"
-                            : "bg-slate-100 text-slate-600"
+                            ? "bg-emerald-400/25 text-emerald-200"
+                            : "bg-white/10 text-emerald-100/80"
                         )}
                       >
                         {badgeValue}
@@ -305,17 +311,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         {/* Footer: User + Theme Toggle + Sign Out */}
-        <div className="border-t border-slate-100 p-3">
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-2.5 py-2">
+        <div className="relative z-10 border-t border-white/10 p-3">
+          <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.07] px-2.5 py-2 backdrop-blur-sm">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-semibold text-white">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-300 text-xs font-bold text-[#052117] shadow-sm">
                 {userEmail ? getInitials(userEmail.split("@")[0].replace(/[._-]/g, " ")) : "U"}
               </div>
               <div className="min-w-0">
-                <div className="truncate text-xs font-semibold text-slate-900">
+                <div className="truncate text-xs font-semibold text-white">
                   {userEmail ? userEmail.split("@")[0] : "Signed in"}
                 </div>
-                <div className="truncate text-[10px] text-slate-500">
+                <div className="truncate text-[10px] text-emerald-200/60">
                   {userEmail ?? "Relay CRM"}
                 </div>
               </div>
@@ -324,12 +330,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white hover:text-slate-700"
+                className="rounded-lg p-1.5 text-emerald-100/70 transition-colors hover:bg-white/15 hover:text-white"
                 title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
                 aria-label="Toggle color theme"
               >
                 {theme === "dark" ? (
-                  <Sun className="h-3.5 w-3.5 text-amber-400" />
+                  <Sun className="h-3.5 w-3.5 text-amber-300" />
                 ) : (
                   <Moon className="h-3.5 w-3.5" />
                 )}
@@ -337,7 +343,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <form action="/auth/signout" method="post">
                 <button
                   type="submit"
-                  className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                  className="rounded-lg p-1.5 text-emerald-100/70 transition-colors hover:bg-rose-500/20 hover:text-rose-300"
                   title="Sign out"
                   aria-label="Sign out"
                 >
